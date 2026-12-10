@@ -198,12 +198,12 @@ col4.metric("Hours Studied Range", f"{hours_min} - {hours_max}")
 col5.metric("Avg Study Efficiency", f"{average_efficiency:.2f}")
 
 
-top_col = st.columns()
 
-with top_col:
-    above_80 = df[df["Exam_Score"] > 80]
-    st.write(f"### Students Scoring Above 80 ({len(above_80)} Students)")
-    st.dataframe(above_80, use_container_width=True, height=220)
+
+
+above_80 = df[df["Exam_Score"] > 80]
+st.write(f"### Students Scoring Above 80 ({len(above_80)} Students)")
+st.dataframe(above_80, use_container_width=True, height=220)
 
 
 st.header("Interactive Performance Analytics")
