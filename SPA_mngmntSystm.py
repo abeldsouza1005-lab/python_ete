@@ -198,21 +198,7 @@ col4.metric("Hours Studied Range", f"{hours_min} - {hours_max}")
 col5.metric("Avg Study Efficiency", f"{average_efficiency:.2f}")
 
 
-search_col, top_col = st.columns([1, 2])
-
-with search_col:
-    st.write("### Find Student by ID")
-    student_query = st.text_input("Enter Student ID:", key="student-filter").strip()
-    if student_query:
-        if student_query.isdigit():
-            student_match = df[df["Student_ID"] == int(student_query)]
-            if not student_match.empty:
-                st.success(f"Found student with ID: {student_query}")
-                st.dataframe(student_match, use_container_width=True)
-            else:
-                st.error(f"No student found with ID: {student_query}")
-        else:
-            st.warning("Please enter a valid numeric Student ID.")
+top_col = st.columns([1])
 
 with top_col:
     above_80 = df[df["Exam_Score"] > 80]
