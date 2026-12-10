@@ -198,7 +198,7 @@ col4.metric("Hours Studied Range", f"{hours_min} - {hours_max}")
 col5.metric("Avg Study Efficiency", f"{average_efficiency:.2f}")
 
 
-top_col = st.columns([1])
+top_col = st.columns()
 
 with top_col:
     above_80 = df[df["Exam_Score"] > 80]
